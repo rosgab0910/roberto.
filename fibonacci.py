@@ -10,8 +10,21 @@ def fibonacci(posicao):
 
     return b
 
-posicao = int(input("Qual posição da sequência de Fibonacci você quer? "))
+while True:
+    print("\nSistema de Sequência Fibonacci")
+    print("Digite a posição da sequência (ou 's' para sair): ")
+    entrada = input()
 
-resultado = fibonacci(posicao)
+    if entrada.lower() == 's':
+        print("Saindo do programa...")
+        break
 
-print("O número na posição", posicao, "é:", resultado)
+    try:
+        posicao = int(entrada)
+        if posicao < 0:
+            print("Por favor, digite um número positivo.")
+            continue
+        resultado = fibonacci(posicao)
+        print("O número na posição", posicao, "é:", resultado)
+    except ValueError:
+        print("Entrada inválida. Digite um número ou 's' para sair.")
